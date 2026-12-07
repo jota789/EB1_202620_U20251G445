@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación y Constancia | Conecta Empleo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="ce-shell">
+        <header class="ce-appbar">
+            <div class="ce-appbar-inner">
+                <div>
+                    <span class="ce-kicker">VISIBILIDAD DEL ESTADO Y TRAZABILIDAD</span>
+                    <h2>Constancia de Postulación y Control — Conecta Empleo</h2>
+                </div>
+                <div class="ce-appbar-actions">
+                    <a href="recursos.html" class="ce-btn ce-btn-soft ce-btn-sm ce-btn-pill">Guía y glosario</a>
+                    <a href="index.html" class="ce-btn ce-btn-navy ce-btn-sm ce-btn-pill">← Volver a la app</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="ce-viewport" style="max-width:760px;">
+            <article class="ce-card" style="text-align:center;align-items:center;">
+                <span class="ce-badge ce-badge-green" id="confBadge">✓ Registro verificado · Sin envíos duplicados</span>
+                <h1 id="confTitle">Tu postulación quedó registrada correctamente</h1>
+                <p id="confDesc" style="max-width:560px;color:var(--ce-muted);">
+                    Ya no necesitas enviar tu currículum varias veces. Podrás seguir cada etapa de tu proceso en tiempo real y descargar tu respaldo personal.
+                </p>
+
+                <div class="ce-table-wrap" style="text-align:left;margin-top:6px;">
+                    <table class="ce-table">
+                        <tbody>
+                            <tr>
+                                <th>Código de seguimiento</th>
+                                <td id="confCode"><code>CE-2026-8492</code></td>
+                            </tr>
+                            <tr>
+                                <th>Detalle / Puesto</th>
+                                <td id="confDetail">Product Owner Jr. — TechAndes SAC</td>
+                            </tr>
+                            <tr>
+                                <th>Fecha y hora</th>
+                                <td id="confDate">—</td>
+                            </tr>
+                            <tr>
+                                <th>Estado actual</th>
+                                <td id="confState">Recibido · En revisión inicial</td>
+                            </tr>
+                            <tr>
+                                <th>Privacidad aplicada</th>
+                                <td>Solo datos autorizados por el usuario</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+                    <button type="button" class="ce-btn ce-btn-amber ce-btn-pill" id="btnDownloadReceipt">
+                        ⬇ Descargar constancia (.TXT)
+                    </button>
+                    <a href="index.html" class="ce-btn ce-btn-navy ce-btn-pill">
+                        Volver a mis oportunidades
+                    </a>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const tipo = params.get("tipo") || "postulacion";
+            const puesto = params.get("puesto") || localStorage.getItem("ce_last_job") || "Product Owner Jr. — TechAndes SAC";
+            const now = new Date().toLocaleString("es-PE");
+            const code = "CE-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById("confDate").textContent = now;
+            document.getElementById("confCode").innerHTML = "<code>" + code + "</code>";
+
+            if (tipo === "privacidad") {
+                document.getElementById("confBadge").textContent = "🛡️ Preferencias de privacidad guardadas";
+                document.getElementById("confTitle").textContent = "Tus permisos de privacidad fueron actualizados";
+                document.getElementById("confDetail").textContent = "Configuración personalizada de visibilidad de datos y documentos";
+                document.getElementById("confState").textContent = "Activo y protegido bajo control del usuario";
+            } else {
+                document.getElementById("confDetail").textContent = puesto;
+            }
+
+            document.getElementById("btnDownloadReceipt").addEventListener("click", () => {
+                const lines = [
+                    "CONSTANCIA PERSONAL — CONECTA EMPLEO (UPC - HCI)",
+                    "================================================",
+                    "Código: " + code,
+                    "Detalle: " + document.getElementById("confDetail").textContent,
+                    "Fecha y hora: " + now,
+                    "Estado: " + document.getElementById("confState").textContent,
+                    "Privacidad: Controlada por el usuario."
+                ];
+                const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "Constancia-" + code + ".txt";
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            });
+        });
+    </script>
+    <script src="js/accesibilidad.js" defer></script>
+</body>
+</html>

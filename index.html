@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conecta Empleo: plataforma accesible e inclusiva de empleabilidad, comparador laboral y desarrollo profesional centrada en el usuario.">
+    <title>Conecta Empleo | Tu desarrollo profesional, bajo tu control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="ce-shell" id="ceRoot">
+
+        <!-- ================================================================
+             PANTALLA 0: BIENVENIDA Y SELECCIÓN DE SEGMENTO (ESTILO EJEMPLO)
+        ================================================================ -->
+        <section class="ce-welcome-screen" id="ceWelcomeView" aria-label="Bienvenida a Conecta Empleo">
+            <div class="ce-welcome-container">
+
+                <!-- Columna izquierda: Mockup flotante con badges -->
+                <div class="ce-welcome-visual">
+                    <div class="ce-orb ce-orb-1" aria-hidden="true"></div>
+                    <div class="ce-orb ce-orb-2" aria-hidden="true"></div>
+
+                    <div class="ce-float-mockup">
+                        <img
+                            src="imagenes/mockup-conecta-empleo.svg"
+                            alt="Vista previa móvil de la plataforma Conecta Empleo"
+                            class="ce-mockup-img"
+                        >
+                    </div>
+
+                    <div class="ce-float-badge ce-float-top">
+                        <span class="ce-float-ico ok" aria-hidden="true">✓</span>
+                        <span>Requisitos claros antes de postular</span>
+                    </div>
+
+                    <div class="ce-float-badge ce-float-bot">
+                        <span class="ce-float-ico amber" aria-hidden="true">★</span>
+                        <span>IA explicable y bajo tu control</span>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: 3 botones principales por segmento -->
+                <div class="ce-welcome-panel">
+                    <div class="ce-brand-head">
+                        <div class="ce-logo-pill">
+                            <span>Conecta Empleo</span>
+                        </div>
+                        <h1>Tu futuro laboral, claro y bajo tu control</h1>
+                        <p>
+                            Elige tu perfil para explorar oportunidades filtradas, comparar ofertas,
+                            validar requisitos y gestionar tus datos con total transparencia.
+                        </p>
+                    </div>
+
+                    <div class="ce-segment-menu" role="group" aria-label="Seleccionar perfil de usuario">
+                        <button type="button" class="ce-btn ce-btn-amber ce-btn-pill ce-btn-lg ce-btn-block" data-select-segment="seg1">
+                            <span>🎓 Segmento 1: Estudiantes y recién egresados</span>
+                        </button>
+
+                        <button type="button" class="ce-btn ce-btn-navy ce-btn-pill ce-btn-lg ce-btn-block" data-select-segment="seg2">
+                            <span>💼 Segmento 2: Profesionales y reconversión laboral</span>
+                        </button>
+
+                        <button type="button" class="ce-btn ce-btn-outline ce-btn-pill ce-btn-lg ce-btn-block" data-select-segment="seg3">
+                            <span>🛡️ Segmento 3: Modo guiado, accesibilidad y privacidad</span>
+                        </button>
+
+                        <div class="ce-welcome-foot">
+                            <a href="recursos.html" class="ce-ghost-pill">
+                                <span>📘 Guía y glosario laboral</span>
+                            </a>
+                            <a href="confirmacion.html" class="ce-ghost-pill">
+                                <span>✅ Ver constancia</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================================================================
+             WORKSPACE INTERACTIVO (LAS 3 INTERFACES DISEÑADAS EN P4)
+        ================================================================ -->
+        <div class="ce-workspace" id="ceWorkspace" hidden>
+
+            <!-- Barra lateral izquierda -->
+            <aside class="ce-sidebar" aria-label="Navegación entre segmentos y buscador">
+                <div class="ce-sidebar-brand">
+                    <strong>Conecta Empleo</strong>
+                    <span class="ce-role-tag" id="ceCurrentRoleTag">Segmento 1 activo</span>
+                </div>
+
+                <div class="ce-search-box">
+                    <label for="ceGlobalSearch" class="sr-only">Buscar puesto, curso o término técnico</label>
+                    <span class="ce-search-ico" aria-hidden="true">🔍</span>
+                    <input id="ceGlobalSearch" type="search" placeholder="Buscar puesto, curso o glosario…">
+                </div>
+
+                <nav class="ce-side-nav" aria-label="Cambiar interfaz de segmento">
+                    <button type="button" class="ce-side-item is-active" data-nav-segment="seg1">
+                        <span>🎓</span>
+                        <span>1. Estudiantes y egresados</span>
+                    </button>
+                    <button type="button" class="ce-side-item" data-nav-segment="seg2">
+                        <span>💼</span>
+                        <span>2. Profesionales / Reconversión</span>
+                    </button>
+                    <button type="button" class="ce-side-item" data-nav-segment="seg3">
+                        <span>🛡️</span>
+                        <span>3. Accesibilidad y Privacidad</span>
+                    </button>
+                    <a href="recursos.html" class="ce-side-item">
+                        <span>📘</span>
+                        <span>Guía y Glosario</span>
+                    </a>
+                    <a href="confirmacion.html" class="ce-side-item">
+                        <span>✅</span>
+                        <span>Mi Constancia</span>
+                    </a>
+                </nav>
+
+                <!-- Indicador visual de Regla 60-30-10 -->
+                <div class="ce-palette-box">
+                    <strong>Paleta 60-30-10 aplicada</strong>
+                    <div class="ce-palette-bar" aria-hidden="true">
+                        <span style="width:60%;background:#FFFFFF;"></span>
+                        <span style="width:30%;background:#1E3A8A;"></span>
+                        <span style="width:10%;background:#D97706;"></span>
+                    </div>
+                    <span>60% Blanco · 30% Azul marino · 10% Ámbar</span>
+                </div>
+
+                <button type="button" class="ce-btn ce-btn-soft ce-btn-pill ce-btn-sm" id="btnBackWelcome">
+                    ← Cambiar vista inicial
+                </button>
+            </aside>
+
+            <!-- Columna principal -->
+            <div class="ce-main-col">
+                <header class="ce-appbar">
+                    <div class="ce-appbar-inner">
+                        <div>
+                            <span class="ce-kicker" id="ceTopKicker">INTERFAZ 1 · DISEÑO CENTRADO EN EL USUARIO</span>
+                            <h2 id="ceTopTitle">Estudiantes universitarios y recién egresados</h2>
+                        </div>
+                        <div class="ce-appbar-actions">
+                            <span class="ce-chip-status" id="ceProfileBadge">Perfil guardado: sin repetir datos</span>
+                            <button type="button" class="ce-btn ce-btn-outline ce-btn-sm ce-btn-pill" id="btnToggleContrastTop">
+                                Alto contraste
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="ce-viewport" id="ceMainViewport">
+
+                    <!-- ====================================================
+                         PANTALLA 1: SEGMENTO 1 (ESTUDIANTES Y RECIÉN EGRESADOS)
+                    ==================================================== -->
+                    <section id="view-seg1" class="ce-seg-view" aria-labelledby="hSeg1">
+                        <!-- Bloque IA P3: Asistente explicable y controlable -->
+                        <article class="ce-ai-box" aria-label="Asistente inteligente de ajuste y competencias">
+                            <div class="ce-card-head">
+                                <span class="ce-badge ce-badge-navy">🤖 IA Asistida · Orientativa y editable</span>
+                                <button type="button" class="ce-btn ce-btn-soft ce-btn-sm ce-btn-pill" id="btnToggleAiSeg1">
+                                    Ajustar criterios / Ver todo sin IA
+                                </button>
+                            </div>
+                            <h3 id="hSeg1">Asistente de ajuste laboral, glosario y ruta de competencias</h3>
+                            <p>
+                                <strong>Por qué ves estas oportunidades:</strong> filtradas según tu nivel formativo, disponibilidad horaria y modalidad preferida.
+                                <em>Tú decides si usar estas sugerencias o explorar el catálogo completo manualmente.</em>
+                            </p>
+                            <div class="ce-ai-criteria" id="seg1CriteriaList">
+                                <span class="ce-criterion-pill">Nivel: Estudiante / Egresado</span>
+                                <span class="ce-criterion-pill">Modalidad: Híbrido / Remoto</span>
+                                <span class="ce-criterion-pill">Alerta de cierre: Activa</span>
+                            </div>
+                            <div id="seg1AiControls" hidden style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;">
+                                <label style="display:flex;align-items:center;gap:6px;font-size:0.88rem;">
+                                    <input type="checkbox" id="chkOnlyMatchSeg1" checked>
+                                    <span>Mostrar solo vacantes compatibles con mi nivel</span>
+                                </label>
+                                <button type="button" class="ce-btn ce-btn-amber ce-btn-sm ce-btn-pill" id="btnApplySeg1Filter">
+                                    Aplicar preferencia
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Funcionalidad 1 y 2: Radar con fechas límite + Verificador previo de requisitos y glosario -->
+                        <div class="ce-card">
+                            <div class="ce-card-head">
+                                <div>
+                                    <h3>Oportunidades con fechas límite y requisitos verificados</h3>
+                                    <p style="font-size:0.9rem;color:var(--ce-muted);">
+                                        Evita perder tiempo en postulaciones que no encajan o olvidar cierres guardados en capturas.
+                                    </p>
+                                </div>
+                                <select id="filterDeadlineSeg1" aria-label="Filtrar por fecha límite" style="padding:8px 12px;border-radius:12px;border:1.5px solid var(--ce-border);">
+                                    <option value="all">Todas las fechas límite</option>
+                                    <option value="urgent">Cierran en menos de 3 días</option>
+                                    <option value="week">Esta semana</option>
+                                </select>
+                            </div>
+
+                            <div class="ce-grid-2" id="seg1JobsContainer"></div>
+                        </div>
+
+                        <!-- Funcionalidad 3: Ruta de competencias y micro-capacitaciones -->
+                        <div class="ce-card">
+                            <div class="ce-card-head">
+                                <h3>Ruta de competencias y capacitaciones recomendadas</h3>
+                                <span class="ce-badge ce-badge-amber">Cierra brechas de perfil</span>
+                            </div>
+                            <div class="ce-grid-3">
+                                <div class="ce-job-card">
+                                    <span class="ce-badge ce-badge-navy">Competencia clave</span>
+                                    <h4>SQL y Análisis de Datos Básico</h4>
+                                    <p style="font-size:0.86rem;color:var(--ce-muted);">Solicitado en el 78% de prácticas de Sistemas e Ingeniería.</p>
+                                    <button type="button" class="ce-btn ce-btn-soft ce-btn-sm ce-btn-pill" data-toast-msg="Curso 'SQL desde cero' agregado a tu ruta de aprendizaje.">
+                                        Agregar a mi ruta
+                                    </button>
+                                </div>
+                                <div class="ce-job-card">
+                                    <span class="ce-badge ce-badge-navy">Certificación corta</span>
+                                    <h4>Fundamentos de UX y Prototipado</h4>
+                                    <p style="font-size:0.86rem;color:var(--ce-muted);">Incluye mentoría grupal y proyecto práctico verificable.</p>
+                                    <button type="button" class="ce-btn ce-btn-soft ce-btn-sm ce-btn-pill" data-toast-msg="Certificación UX guardada en tu plan semanal.">
+                                        Agregar a mi ruta
+                                    </button>
+                                </div>
+                                <div class="ce-job-card">
+                                    <span class="ce-badge ce-badge-green">Glosario laboral</span>
+                                    <h4>¿Qué significa "Stack / KPI / Agile"?</h4>
+                                    <p style="font-size:0.86rem;color:var(--ce-muted);">Traducimos expresiones técnicas de convocatorias en lenguaje claro.</p>
+                                    <button type="button" class="ce-btn ce-btn-outline ce-btn-sm ce-btn-pill" id="btnOpenGlossary">
+                                        Abrir glosario rápido
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ====================================================
+                         PANTALLA 2: SEGMENTO 2 (PROFESIONALES Y RECONVERSIÓN)
+                    ==================================================== -->
+                    <section id="view-seg2" class="ce-seg-view" hidden aria-labelledby="hSeg2">
+                        <!-- Bloque IA P3: Explorador de afinidad transversal -->
+                        <article class="ce-ai-box">
+                            <div class="ce-card-head">
+                                <span class="ce-badge ce-badge-navy">🤖 IA de Reconversión y Síntesis · Control humano</span>
+                                <span class="ce-badge ce-badge-amber">Decisión final: siempre tuya</span>
+                            </div>
+                            <h3 id="hSeg2">Explorador de compatibilidad transversal entre sectores</h3>
+                            <p>
+                                Selecciona tu área actual para estimar qué otros sectores aprovechan tus habilidades transferibles.
+                                <strong>Nota de transparencia:</strong> la afinidad es una estimación orientativa que puedes ajustar.
+                            </p>
+                            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                                <label for="sectorOriginSelect" style="font-weight:600;font-size:0.9rem;">Tu experiencia actual:</label>
+                                <select id="sectorOriginSelect" style="padding:9px 14px;border-radius:12px;border:1.5px solid var(--ce-navy);">
+                                    <option value="admin">Administración / Operaciones</option>
+                                    <option value="edu">Educación / Capacitación</option>
+                                    <option value="dev">Soporte TI / Desarrollo</option>
+                                </select>
+                            </div>
+                            <div id="seg2TransferResult" class="ce-grid-2"></div>
+                        </article>
+
+                        <!-- Funcionalidad 1: Comparador multi-criterio -->
+                        <div class="ce-card">
+                            <div class="ce-card-head">
+                                <div>
+                                    <h3>Comparador multi-criterio de oportunidades</h3>
+                                    <p style="font-size:0.9rem;color:var(--ce-muted);">
+                                        Contrasta remuneración, modalidad, ubicación, beneficios y crecimiento antes de postular.
+                                    </p>
+                                </div>
+                                <span class="ce-badge ce-badge-navy">3 vacantes seleccionadas</span>
+                            </div>
+
+                            <div class="ce-table-wrap">
+                                <table class="ce-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Criterio de decisión</th>
+                                            <th>Opción A: Analista de Procesos</th>
+                                            <th>Opción B: Product Owner Jr.</th>
+                                            <th>Opción C: Consultor Funcional</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Remuneración</strong></td>
+                                            <td>S/ 3,800 – S/ 4,300</td>
+                                            <td>S/ 4,500 – S/ 5,200</td>
+                                            <td>S/ 4,200 – S/ 4,800</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Modalidad</strong></td>
+                                            <td>Híbrido (2 días oficina)</td>
+                                            <td>100% Remoto</td>
+                                            <td>Híbrido (3 días oficina)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Ubicación</strong></td>
+                                            <td>San Isidro, Lima</td>
+                                            <td>Remoto (Perú)</td>
+                                            <td>Miraflores, Lima</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Beneficios clave</strong></td>
+                                            <td>EPS 80% + Bono anual</td>
+                                            <td>Bono educación + Horario flexible</td>
+                                            <td>EPS 100% + Certificaciones</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Crecimiento profesional</strong></td>
+                                            <td>Línea a Jefe de Operaciones</td>
+                                            <td>Línea a Product Manager</td>
+                                            <td>Línea a Líder de Proyectos</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Acción rápida (sin reingresar datos)</strong></td>
+                                            <td><button type="button" class="ce-btn ce-btn-amber ce-btn-sm ce-btn-pill" data-apply-job="Analista de Procesos">Postular en 1 clic</button></td>
+                                            <td><button type="button" class="ce-btn ce-btn-amber ce-btn-sm ce-btn-pill" data-apply-job="Product Owner Jr.">Postular en 1 clic</button></td>
+                                            <td><button type="button" class="ce-btn ce-btn-amber ce-btn-sm ce-btn-pill" data-apply-job="Consultor Funcional">Postular en 1 clic</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Funcionalidad 3: Centro de estado y trazabilidad -->
+                        <div class="ce-card">
+                            <div class="ce-card-head">
+                                <h3>Centro de trazabilidad y estado de postulaciones</h3>
+                                <span class="ce-badge ce-badge-green" id="seg2LastStatusBadge">Confirmación verificada · Sin envíos duplicados</span>
+                            </div>
+                            <p style="font-size:0.9rem;color:var(--ce-muted);">
+                                Postulación activa: <strong id="seg2TrackedRole">Product Owner Jr. (TechAndes SAC)</strong> — Tu CV y datos ya están vinculados sin repetir formularios.
+                            </p>
+                            <div class="ce-stepper" aria-label="Etapas del proceso de selección">
+                                <div class="ce-step-box is-done">1. CV Registrado ✓</div>
+                                <div class="ce-step-box is-done">2. Filtro Cumplido ✓</div>
+                                <div class="ce-step-box is-current">3. Entrevista Técnica (En curso)</div>
+                                <div class="ce-step-box">4. Decisión Final</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ====================================================
+                         PANTALLA 3: SEGMENTO 3 (ACCESIBILIDAD, MODO GUIADO Y PRIVACIDAD)
+                    ==================================================== -->
+                    <section id="view-seg3" class="ce-seg-view" hidden aria-labelledby="hSeg3">
+                        <!-- Indicador de progresión simple (Arquitectura de información) -->
+                        <div class="ce-card">
+                            <div class="ce-card-head">
+                                <span class="ce-badge ce-badge-amber">Paso 1 de 2 · Configuración guiada y segura</span>
+                                <span class="ce-badge ce-badge-green">Lenguaje claro · Sin tiempos límite</span>
+                            </div>
+                            <h3 id="hSeg3">Modo guiado de alta legibilidad, voz y control de privacidad</h3>
+                            <p>
+                                Diseñado para navegar con tranquilidad, letra amplia, alto contraste y control total sobre quién puede ver tu información y documentos.
+                            </p>
+
+                            <!-- Interfaz emergente P3: Multimodal (Lectura asistida / Voz + Visual) -->
+                            <div class="ce-ai-box">
+                                <div class="ce-card-head">
+                                    <span class="ce-badge ce-badge-navy">🎙️ Interfaz Emergente Multimodal (Voz + Vista Clara)</span>
+                                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                        <button type="button" class="ce-btn ce-btn-navy ce-btn-sm ce-btn-pill" id="btnSeg3ReadAloud">
+                                            🔊 Escuchar resumen en voz alta
+                                        </button>
+                                        <button type="button" class="ce-btn ce-btn-outline ce-btn-sm ce-btn-pill" id="btnSeg3LargeText">
+                                            Aa Aumentar tamaño de texto
+                                        </button>
+                                    </div>
+                                </div>
+                                <p id="seg3SummaryText">
+                                    <strong>Resumen en palabras simples:</strong> Actualmente tu perfil está protegido. Ninguna empresa puede descargar tus certificados académicos sin tu permiso expreso, y siempre te pediremos confirmación antes de enviar una postulación.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Funcionalidad 2: Centro transparente de privacidad y permisos -->
+                        <div class="ce-card">
+                            <div class="ce-card-head">
+                                <h3>Control de privacidad y acceso a tus datos</h3>
+                                <span class="ce-badge ce-badge-navy">Tú decides qué compartir</span>
+                            </div>
+
+                            <div class="ce-privacy-row">
+                                <div>
+                                    <h4>1. Mostrar mi nombre y experiencia laboral básica</h4>
+                                    <p style="font-size:0.88rem;color:var(--ce-muted);">Permite que solo las empresas a las que postules vean tu resumen profesional.</p>
+                                </div>
+                                <label class="ce-switch" aria-label="Permitir mostrar experiencia básica">
+                                    <input type="checkbox" id="privExp" checked>
+                                    <span class="ce-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="ce-privacy-row">
+                                <div>
+                                    <h4>2. Compartir certificados y documentos académicos</h4>
+                                    <p style="font-size:0.88rem;color:var(--ce-muted);">Desactivado por defecto. Solo se envían cuando tú lo autorizas manualmente.</p>
+                                </div>
+                                <label class="ce-switch" aria-label="Permitir compartir documentos académicos">
+                                    <input type="checkbox" id="privDocs">
+                                    <span class="ce-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="ce-privacy-row">
+                                <div>
+                                    <h4>3. Ocultar mi teléfono y correo hasta aceptar entrevista</h4>
+                                    <p style="font-size:0.88rem;color:var(--ce-muted);">Protege tus datos de contacto frente a terceros no verificados.</p>
+                                </div>
+                                <label class="ce-switch" aria-label="Ocultar datos de contacto directo">
+                                    <input type="checkbox" id="privContact" checked>
+                                    <span class="ce-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="ce-info-note">
+                                <span>ℹ️</span>
+                                <span>
+                                    <strong>Prevención de errores:</strong> Ningún cambio de privacidad ni envío de postulación se realiza sin tu confirmación explícita.
+                                </span>
+                            </div>
+
+                            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                                <button type="button" class="ce-btn ce-btn-amber ce-btn-pill" id="btnConfirmSeg3">
+                                    Confirmar preferencias con revisión
+                                </button>
+                                <a href="confirmacion.html?tipo=privacidad" class="ce-btn ce-btn-outline ce-btn-pill">
+                                    Descargar constancia de privacidad
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                </main>
+
+                <footer class="ce-footer">
+                    <div class="ce-footer-inner">
+                        <span><strong>Conecta Empleo</strong> · Propuesta UX/UI (1ASI0784 - HCI for UX Design · UPC)</span>
+                        <span>Paleta 60-30-10 · Diseño Centrado en el Usuario</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <!-- Toast de retroalimentación inmediata -->
+        <div class="ce-toast" id="ceToast" role="status" aria-live="polite" hidden></div>
+
+        <!-- Modal de Confirmación / Glosario (Prevención de errores) -->
+        <div class="ce-modal-backdrop" id="ceModal" role="dialog" aria-modal="true" aria-labelledby="ceModalTitle" hidden>
+            <div class="ce-modal-card">
+                <div class="ce-card-head">
+                    <h3 id="ceModalTitle">Confirmación</h3>
+                    <button type="button" class="ce-btn ce-btn-soft ce-btn-sm ce-btn-pill" id="ceModalClose">Cerrar ✕</button>
+                </div>
+                <div id="ceModalBody"></div>
+                <div style="display:flex;justify-content:flex-end;gap:10px;" id="ceModalActions"></div>
+            </div>
+        </div>
+
+        <!-- Barra flotante de Accesibilidad y Voz -->
+        <div class="ce-a11y-dock" aria-label="Herramientas de accesibilidad y voz">
+            <button type="button" class="ce-a11y-btn ce-a11y-read" id="btnDockRead" title="Leer pantalla en voz alta">
+                🔊 Leer
+            </button>
+            <button type="button" class="ce-a11y-btn ce-a11y-voice" id="btnDockVoice" title="Control por comandos de voz">
+                🎙️ Voz
+            </button>
+            <button type="button" class="ce-a11y-btn ce-a11y-contrast" id="btnDockContrast" title="Alternar alto contraste">
+                ◐
+            </button>
+        </div>
+
+    </div>
+
+    <script src="js/app.js" defer></script>
+    <script src="js/accesibilidad.js" defer></script>
+</body>
+</html>

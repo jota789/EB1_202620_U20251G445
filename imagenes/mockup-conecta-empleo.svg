@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 560" width="380" height="560" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="380" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+  </defs>
+  <!-- Marco teléfono -->
+  <rect x="28" y="14" width="324" height="532" rx="44" fill="url(#bgGrad)" stroke="#CBD5E1" stroke-width="6"/>
+  <rect x="42" y="28" width="296" height="504" rx="34" fill="#F8FAFC"/>
+  <!-- Notch -->
+  <rect x="135" y="38" width="110" height="20" rx="10" fill="#0F172A"/>
+  <!-- Header app -->
+  <rect x="42" y="66" width="296" height="68" fill="#1E3A8A"/>
+  <circle cx="74" cy="100" r="16" fill="#D97706"/>
+  <path d="M68 100l4 4 8-8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="97" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="15" font-weight="700">Conecta Empleo</text>
+  <text x="100" y="114" fill="#DBEAFE" font-family="Inter, sans-serif" font-size="11">Tu ruta profesional, bajo tu control</text>
+  <!-- Banner IA -->
+  <rect x="58" y="148" width="264" height="74" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <rect x="70" y="158" width="84" height="20" rx="10" fill="#1E3A8A"/>
+  <text x="82" y="171" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="700">IA ASISTIDA</text>
+  <text x="70" y="195" fill="#0F172A" font-family="Poppins, sans-serif" font-size="12" font-weight="700">3 vacantes compatibles hoy</text>
+  <text x="70" y="211" fill="#475569" font-family="Inter, sans-serif" font-size="10">Criterios visibles · Editable por ti</text>
+  <!-- Tarjeta 1 -->
+  <rect x="58" y="236" width="264" height="94" rx="16" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="72" y="250" width="96" height="18" rx="9" fill="#FEF3C7"/>
+  <text x="80" y="262" fill="#B45309" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">Cierra en 2 días</text>
+  <text x="72" y="286" fill="#0F172A" font-family="Poppins, sans-serif" font-size="13" font-weight="700">Practicante UX / Sistemas</text>
+  <text x="72" y="303" fill="#475569" font-family="Inter, sans-serif" font-size="10.5">Híbrido · Requisitos verificados ✓</text>
+  <rect x="236" y="288" width="72" height="26" rx="13" fill="#D97706"/>
+  <text x="251" y="304" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Revisar</text>
+  <!-- Tarjeta 2 -->
+  <rect x="58" y="344" width="264" height="94" rx="16" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="72" y="358" width="118" height="18" rx="9" fill="#DCFCE7"/>
+  <text x="80" y="370" fill="#15803D" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">92% afinidad de perfil</text>
+  <text x="72" y="394" fill="#0F172A" font-family="Poppins, sans-serif" font-size="13" font-weight="700">Analista de Datos Jr.</text>
+  <text x="72" y="411" fill="#475569" font-family="Inter, sans-serif" font-size="10.5">Remoto · Comparador activo</text>
+  <rect x="236" y="396" width="72" height="26" rx="13" fill="#1E3A8A"/>
+  <text x="247" y="412" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Comparar</text>
+  <!-- Barra inferior -->
+  <rect x="58" y="456" width="264" height="54" rx="22" fill="#1E3A8A"/>
+  <circle cx="106" cy="483" r="14" fill="#D97706"/>
+  <rect x="164" y="476" width="52" height="14" rx="7" fill="#93C5FD" fill-opacity="0.4"/>
+  <rect x="236" y="476" width="52" height="14" rx="7" fill="#93C5FD" fill-opacity="0.4"/>
+</svg>
